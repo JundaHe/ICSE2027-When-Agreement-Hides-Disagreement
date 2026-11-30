@@ -1,0 +1,28 @@
+\begin{table}[t]
+  \centering
+  \caption{Share of items and share of HCA weight (\%) in each consensus stratum.}
+  \label{tab:hca_weights}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{ll rr rr rr}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{High}} & \multicolumn{2}{c}{\textbf{Partial}} & \multicolumn{2}{c}{\textbf{Low}} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+    \textbf{Benchmark} & \textbf{Criterion} & Items & Weight & Items & Weight & Items & Weight \\
+    \midrule
+    Code Summ. (Java) & Content Adequacy & 51 & 88 & 45 & 12 & 4 & 0 \\
+    Code Summ. (Java) & Conciseness & 64 & 89 & 33 & 11 & 3 & 0 \\
+    Code Summ. (Java) & Fluency & 48 & 77 & 47 & 22 & 5 & 1 \\
+    Code Summ. (Python) & Content Adequacy & 32 & 79 & 56 & 21 & 12 & 0 \\
+    Code Summ. (Python) & Conciseness & 43 & 75 & 51 & 25 & 6 & 1 \\
+    Code Summ. (Python) & Fluency & 30 & 67 & 60 & 33 & 10 & 0 \\
+    \midrule
+    Commit Msg. & What & 8 & 46 & 46 & 46 & 45 & 8 \\
+    Commit Msg. & Why & 21 & 44 & 29 & 39 & 50 & 17 \\
+    \midrule
+    Readability & Readability & 48 & 88 & 45 & 12 & 7 & 0 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}

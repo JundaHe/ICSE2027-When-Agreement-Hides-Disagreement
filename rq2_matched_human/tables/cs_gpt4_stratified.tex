@@ -1,0 +1,33 @@
+\begin{table*}[t]
+  \centering
+    \caption{Stratified agreement for GPT-4-turbo (Zero-shot) on code summarization. The raw and matched gaps subtract $\alpha_{\text{H-L}}$ from their respective human baselines (Eqs.~\ref{eq:agreement-gap} and~\ref{eq:matched-gap}). Bold marks $q<0.05$ for the matched gap. Pairwise agreement averages the judge's agreement with each rater. A negative gap favors the judge in each comparison. Table~\ref{tab:new_rater} gives 95\% confidence intervals for pairwise gaps over all items.}
+  \label{tab:cs_gpt4_stratified}
+  \setlength{\tabcolsep}{2.5pt}
+  \footnotesize
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{ll rrrrrrrr rrrrrrrr}
+    \toprule
+    \multirow{3}{*}{\textbf{Criterion}} & \multirow{3}{*}{\textbf{Stratum}} & \multicolumn{8}{c}{\textbf{Java}} & \multicolumn{8}{c}{\textbf{Python}} \\
+    \cmidrule(lr){3-10} \cmidrule(lr){11-18}
+     &  &  &  & \multicolumn{2}{c}{Raw} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Pairwise} &  &  & \multicolumn{2}{c}{Raw} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Pairwise} \\
+    \cmidrule(lr){5-6} \cmidrule(lr){7-8} \cmidrule(lr){9-10} \cmidrule(lr){13-14} \cmidrule(lr){15-16} \cmidrule(lr){17-18}
+     &  & \textbf{N (\%)} & $\alpha_{\text{H-L}}$ & $\alpha_{\text{H-H}}$ & $\Delta_\alpha^{\text{raw}}$ & $\alpha_{\text{ref}}$ & $\Delta_\alpha^{\text{match}}$ & $\alpha_{\text{J-H}}^{\text{pair}}$ & $\Delta^{\text{pair}}$ & \textbf{N (\%)} & $\alpha_{\text{H-L}}$ & $\alpha_{\text{H-H}}$ & $\Delta_\alpha^{\text{raw}}$ & $\alpha_{\text{ref}}$ & $\Delta_\alpha^{\text{match}}$ & $\alpha_{\text{J-H}}^{\text{pair}}$ & $\Delta^{\text{pair}}$ \\
+    \midrule
+    \multirow{4}{*}{Content Adequacy} & All & 594 (100\%) & 0.58 & 0.81 & +0.23 & 0.84 & \textbf{+0.26} & 0.56 & +0.25 & 569 (100\%) & 0.63 & 0.69 & +0.06 & 0.75 & \textbf{+0.12} & 0.57 & +0.12 \\
+     & High & 305 (51\%) & 0.63 & 1.00 & +0.37 & 1.00 & \textbf{+0.37} & 0.63 & +0.37 & 183 (32\%) & 0.68 & 1.00 & +0.32 & 1.00 & \textbf{+0.32} & 0.68 & +0.32 \\
+     & Partial & 266 (45\%) & 0.51 & 0.53 & +0.02 & 0.60 & +0.09 & 0.45 & +0.08 & 318 (56\%) & 0.61 & 0.55 & -0.06 & 0.62 & +0.01 & 0.54 & +0.00 \\
+     & Low & 23 (4\%) & 0.45 & 0.03 & -0.42 & 0.02 & \textbf{-0.43} & 0.33 & -0.27 & 68 (12\%) & 0.41 & -0.02 & -0.43 & -0.02 & \textbf{-0.43} & 0.25 & -0.28 \\
+    \midrule
+    \multirow{4}{*}{Conciseness} & All & 594 (100\%) & 0.45 & 0.54 & +0.09 & 0.56 & \textbf{+0.11} & 0.41 & +0.13 & 569 (100\%) & 0.32 & 0.50 & +0.18 & 0.54 & \textbf{+0.22} & 0.30 & +0.20 \\
+     & High & 380 (64\%) & 0.50 & 1.00 & +0.50 & 1.00 & \textbf{+0.50} & 0.50 & +0.50 & 246 (43\%) & 0.18 & 1.00 & +0.82 & 1.00 & \textbf{+0.82} & 0.18 & +0.82 \\
+     & Partial & 196 (33\%) & 0.34 & 0.04 & -0.30 & -0.04 & \textbf{-0.38} & 0.23 & -0.19 & 291 (51\%) & 0.29 & 0.22 & -0.07 & 0.22 & -0.07 & 0.26 & -0.05 \\
+     & Low & 18 (3\%) & -0.10 & -0.31 & -0.21 & -0.53 & \textbf{-0.43} & -0.04 & -0.36 & 32 (6\%) & 0.01 & -0.16 & -0.17 & -0.29 & -0.30 & -0.03 & -0.25 \\
+    \midrule
+    \multirow{4}{*}{Fluency} & All & 594 (100\%) & 0.22 & 0.49 & +0.27 & 0.52 & \textbf{+0.30} & 0.19 & +0.31 & 569 (100\%) & 0.41 & 0.50 & +0.09 & 0.56 & \textbf{+0.15} & 0.34 & +0.16 \\
+     & High & 286 (48\%) & 0.44 & 1.00 & +0.56 & 1.00 & \textbf{+0.56} & 0.44 & +0.56 & 169 (30\%) & 0.41 & 1.00 & +0.59 & 1.00 & \textbf{+0.59} & 0.41 & +0.59 \\
+     & Partial & 278 (47\%) & 0.10 & 0.18 & +0.08 & 0.13 & +0.03 & -0.01 & +0.18 & 342 (60\%) & 0.39 & 0.37 & -0.02 & 0.43 & +0.04 & 0.30 & +0.07 \\
+     & Low & 30 (5\%) & -0.54 & -0.24 & +0.30 & -0.45 & +0.09 & -0.24 & -0.04 & 58 (10\%) & 0.00 & -0.18 & -0.18 & -0.29 & \textbf{-0.29} & 0.02 & -0.20 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table*}

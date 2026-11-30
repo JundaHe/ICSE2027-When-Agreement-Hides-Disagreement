@@ -1,0 +1,19 @@
+\begin{table}[!htb]
+  \centering
+  \caption{Agreement with the pooled human label ($\alpha_{\text{H-L}}$) of frontier and multi-agent judges on code readability, with human--human agreement ($\alpha_{\text{H-H}}$) and the matched human baseline ($\alpha_{\text{ref}}$). Arrows mark scores significantly below ($\downarrow$) or above ($\uparrow$) the matched baseline ($q<0.05$).}
+  \label{tab:rq3_readability}
+  \setlength{\tabcolsep}{3pt}
+  \footnotesize
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{l rrr rrrrr}
+    \toprule
+    \textbf{Stratum} & \textbf{N} & $\alpha_{\text{H-H}}$ & $\alpha_{\text{ref}}$ & Opus 4.8 & \makecell{Gemini\\3.1 Pro} & GPT-5.5 & CodeVisionary & SE-Jury \\
+    \midrule
+    All & 124 & 0.23 & 0.40 & 0.18\textsuperscript{$\downarrow$} & 0.19\textsuperscript{$\downarrow$} & 0.17\textsuperscript{$\downarrow$} & 0.52\phantom{\textsuperscript{$\downarrow$}} & 0.46\phantom{\textsuperscript{$\downarrow$}} \\
+    High & 59 & 0.35 & 0.56 & 0.30\textsuperscript{$\downarrow$} & 0.41\phantom{\textsuperscript{$\downarrow$}} & 0.37\phantom{\textsuperscript{$\downarrow$}} & 0.61\phantom{\textsuperscript{$\downarrow$}} & 0.63\phantom{\textsuperscript{$\downarrow$}} \\
+    Partial & 56 & 0.12 & 0.24 & -0.06\textsuperscript{$\downarrow$} & -0.17\textsuperscript{$\downarrow$} & -0.16\textsuperscript{$\downarrow$} & 0.32\phantom{\textsuperscript{$\downarrow$}} & 0.13\phantom{\textsuperscript{$\downarrow$}} \\
+    Low & 9 & -0.02 & -0.40 & 0.02\phantom{\textsuperscript{$\downarrow$}} & -0.19\phantom{\textsuperscript{$\downarrow$}} & 0.00\phantom{\textsuperscript{$\downarrow$}} & 0.02\phantom{\textsuperscript{$\downarrow$}} & -0.08\phantom{\textsuperscript{$\downarrow$}} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}

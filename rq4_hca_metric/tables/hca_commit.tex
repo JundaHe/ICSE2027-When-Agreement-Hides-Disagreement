@@ -1,0 +1,31 @@
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{11pt}
+  \caption{HCA with bootstrap 95\% CIs on commit message generation. \textbf{Bold} marks the best model-arm judge per criterion.}
+  \label{tab:hca_commit}
+  \begin{adjustbox}{max width=\columnwidth}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Judge} & \textbf{What} & \textbf{Why} \\
+    \midrule
+    \rowcolor{gray!12}\textit{Human reference} & 1.000 & 1.000 \\
+    \midrule
+    GPT-4 & 0.746 [.64,.83] & 0.869 [.81,.92] \\
+    QwQ-32B & 0.701 [.58,.79] & \textbf{0.914} [.87,.96] \\
+    Llama-3.3-70B & 0.685 [.58,.77] & 0.724 [.63,.80] \\
+    Qwen2.5-72B & 0.584 [.48,.68] & 0.524 [.42,.61] \\
+    Claude Opus 4.8 & \textbf{0.791} [.70,.87] & 0.757 [.69,.82] \\
+    Gemini 3.1 Pro & 0.720 [.62,.80] & 0.795 [.73,.86] \\
+    GPT-5.5 & 0.695 [.60,.78] & 0.746 [.67,.81] \\
+    \midrule
+    GPT-5.4-mini & 0.608 [.52,.70] & 0.623 [.53,.70] \\
+    CodeVisionary & 0.756 [.65,.85] & 0.528 [.43,.61] \\
+    SE-Jury & 0.482 [.34,.60] & 0.046 [-.14,.21] \\
+    \midrule
+    \rowcolor{gray!12}\textit{Discr.\ power} $S$ & 0.81 & 1.30 \\
+    \rowcolor{gray!12}\textit{Random} & $\approx$0.00 & $\approx$0.00 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}

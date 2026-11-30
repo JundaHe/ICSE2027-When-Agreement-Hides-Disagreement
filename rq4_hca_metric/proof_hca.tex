@@ -1,0 +1,111 @@
+% Standalone proofs of the HCA (Human-Ceiling Agreement) properties.
+% Self-contained: compile directly with `pdflatex proof_hca.tex`.
+% This is the archival LaTeX version of PROOF_HCA.md (supplementary material).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{Proofs of the HCA (Human-Ceiling Agreement) Properties}
+\author{Replication package --- \emph{When Agreement Hides Disagreement:}\\
+\emph{Are We Evaluating LLM Judges Fairly?}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setup and notation}
+
+Fix an item collection indexed by $i$. Item $x_i$ carries human ratings
+$H_i=\{h_{i1},\dots,h_{im_i}\}$ ($m_i\ge 2$) and judge ratings
+$M_i=\{m_{i1},\dots,m_{is_i}\}$ (a deterministic judge has $s_i=1$). Ratings are
+ordinal and compared with the absolute distance $\delta(a,b)=|a-b|$. Define the
+\emph{human ceiling} (leave-one-out intrinsic disagreement), the
+\emph{judge--human distance}, and the \emph{random-from-marginal floor}:
+\begin{equation}
+\begin{aligned}
+\hat C_i &=\frac{1}{m_i(m_i-1)}\sum_{j\neq k}\delta(h_{ij},h_{ik}),\qquad
+\hat D_i =\frac{1}{m_i s_i}\sum_{j,k}\delta(h_{ij},m_{ik}),\\[2pt]
+\hat D^{\text{rnd}}_i &=\sum_{c}\bar p(c)\,\frac{1}{m_i}\sum_j\delta(c,h_{ij}),
+\end{aligned}
+\end{equation}
+where $\bar p$ is the global rating marginal. With the discriminability weight
+$w_i=\max(0,\hat D^{\text{rnd}}_i-\hat C_i)\ge 0$, HCA is
+\begin{equation}
+\mathrm{HCA}=1-\frac{\sum_i w_i\,(\hat D_i-\hat C_i)}
+                    {\sum_i w_i\,(\hat D^{\text{rnd}}_i-\hat C_i)}.
+\label{eq:hca}
+\end{equation}
+Write $g_i=\hat D^{\text{rnd}}_i-\hat C_i$. Then
+\begin{equation}
+w_i=\max(0,g_i),\qquad\text{so}\quad w_i>0\iff g_i>0,\quad\text{and there }w_i=g_i.
+\label{eq:weight}
+\end{equation}
+The denominator $\mathrm{Den}=\sum_i w_i g_i=\sum_i w_i^2\ge 0$ depends only on
+the human ratings and $\bar p$ (never on the judge); we assume $\mathrm{Den}>0$
+(otherwise HCA is left undefined, the low-power rule, and there is nothing to
+prove).
+
+\section{Anchors}
+
+\begin{proposition}[Anchors]
+\textup{(i)} A leave-one-out held-out human attains $\mathrm{HCA}=1$ in
+expectation over the held-out annotator; \textup{(ii)} a labeler drawing each
+score i.i.d.\ from $\bar p$ attains $\mathrm{HCA}=0$ in expectation. Both hold on
+any subset of items, in particular within every consensus stratum.
+\end{proposition}
+
+\begin{proof}
+\textbf{(i)} Let the judge be annotator $k$, held out and scored against the
+remaining $m_i-1$ annotators, $\hat D_i^{(k)}=\frac{1}{m_i-1}\sum_{j\neq
+k}\delta(h_{ik},h_{ij})$. Averaging over a uniformly chosen $k$,
+\begin{align*}
+\mathbb E_k\!\big[\hat D_i^{(k)}\big]
+&=\frac{1}{m_i}\sum_{k}\frac{1}{m_i-1}\sum_{j\neq k}\delta(h_{ik},h_{ij})
+=\frac{1}{m_i(m_i-1)}\sum_{k}\sum_{j\neq k}\delta(h_{ik},h_{ij})=\hat C_i .
+\end{align*}
+Thus $\mathbb E_k[\hat D_i^{(k)}-\hat C_i]=0$ for every $i$. Each $w_i$ is a
+function of the humans and $\bar p$ only, hence constant in $k$, so by linearity
+the expected numerator of \eqref{eq:hca} vanishes and
+$\mathbb E_k[\mathrm{HCA}]=1-0/\mathrm{Den}=1$.
+
+\textbf{(ii)} For a judge label $c\sim\bar p$ drawn independently of the item,
+$\mathbb E_c[\hat D_i]=\sum_c\bar p(c)\frac{1}{m_i}\sum_j\delta(c,h_{ij})
+=\hat D^{\text{rnd}}_i$ (and likewise term-by-term when $s_i>1$). Then each
+numerator term equals its matching denominator term in expectation, so
+$\mathbb E_c[\mathrm{HCA}]=1-\mathrm{Den}/\mathrm{Den}=0$.
+
+Neither computation references the index set (both are per-item identities summed
+against fixed weights), so restricting \eqref{eq:hca} to any sub-collection --
+e.g.\ a single consensus stratum -- leaves both anchors unchanged.
+\end{proof}
+
+\section{Linearity and mix-invariance}
+
+\begin{proposition}[Linearity]
+If $\hat D_i-\hat C_i=(1-q)\,(\hat D^{\text{rnd}}_i-\hat C_i)$ for all items with
+$w_i>0$, then $\mathrm{HCA}=q$, for any item collection and any mixing of strata.
+\end{proposition}
+
+\begin{proof}
+Using $g_i$ and \eqref{eq:weight} -- on the support $w_i>0$ we have
+$w_i g_i=w_i^2\ge 0$, and items with $w_i=0$ drop out of both sums --
+\[
+\mathrm{HCA}=1-\frac{\sum_i w_i(1-q)g_i}{\sum_i w_i g_i}
+=1-(1-q)\,\frac{\sum_i w_i g_i}{\sum_i w_i g_i}=1-(1-q)=q,
+\]
+independent of the weights $\{w_i\}$ and hence of how many items fall in each
+stratum.
+\end{proof}
+
+\begin{corollary}
+$q=1$ gives $\hat D_i=\hat C_i$ (a held-out human, $\mathrm{HCA}=1$) and $q=0$
+gives $\hat D_i=\hat D^{\text{rnd}}_i$ (a random labeler, $\mathrm{HCA}=0$),
+recovering the two anchors. Because $\mathrm{HCA}=q$ is independent of the
+weights, HCA is invariant to the benchmark's easy/contested item mixture --- the
+confound behind apparent judge advantages on contested items --- whereas a raw agreement score is not.
+\end{corollary}
+
+\end{document}

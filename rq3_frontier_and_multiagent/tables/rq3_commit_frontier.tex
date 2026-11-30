@@ -1,0 +1,21 @@
+\begin{table*}[t]
+  \centering
+  \caption{Agreement with the pooled human label ($\alpha_{\text{H-L}}$) of frontier and multi-agent judges on commit message generation, with human--human agreement ($\alpha_{\text{H-H}}$) and the matched human baseline ($\alpha_{\text{ref}}$). Gem. denotes Gemini~3.1~Pro. Arrows mark scores significantly below ($\downarrow$) or above ($\uparrow$) the matched baseline ($q<0.05$).}
+  \label{tab:rq3_commit}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{l rrr rrrrr !{\hspace{6pt}} rrr rrrrr}
+    \toprule
+    \multirow{2}{*}{\textbf{Stratum}} & \multicolumn{8}{c}{\textbf{What}} & \multicolumn{8}{c}{\textbf{Why}} \\
+    \cmidrule(lr){2-9}\cmidrule(lr){10-17}
+     & \textbf{N} & $\alpha_{\text{H-H}}$ & $\alpha_{\text{ref}}$ & Opus 4.8 & Gem. & GPT-5.5 & \makecell{Code\\Visionary} & SE-Jury & \textbf{N} & $\alpha_{\text{H-H}}$ & $\alpha_{\text{ref}}$ & Opus 4.8 & Gem. & GPT-5.5 & \makecell{Code\\Visionary} & SE-Jury \\
+    \midrule
+    All & 400 & 0.57 & 0.65 & 0.54\textsuperscript{$\downarrow$} & 0.47\textsuperscript{$\downarrow$} & 0.45\textsuperscript{$\downarrow$} & 0.52\textsuperscript{$\downarrow$} & 0.15\textsuperscript{$\downarrow$} & 400 & 0.69 & 0.78 & 0.60\textsuperscript{$\downarrow$} & 0.64\textsuperscript{$\downarrow$} & 0.60\textsuperscript{$\downarrow$} & 0.37\textsuperscript{$\downarrow$} & -0.04\textsuperscript{$\downarrow$} \\
+    High & 34 & 1.00 & 1.00 & 0.81\textsuperscript{$\downarrow$} & 0.80\textsuperscript{$\downarrow$} & 0.74\textsuperscript{$\downarrow$} & 0.79\textsuperscript{$\downarrow$} & 0.69\textsuperscript{$\downarrow$} & 85 & 1.00 & 1.00 & -0.03\textsuperscript{$\downarrow$} & 0.30\textsuperscript{$\downarrow$} & 0.04\textsuperscript{$\downarrow$} & -0.14\textsuperscript{$\downarrow$} & -0.33\textsuperscript{$\downarrow$} \\
+    Partial & 186 & 0.76 & 0.79 & 0.63\textsuperscript{$\downarrow$} & 0.54\textsuperscript{$\downarrow$} & 0.58\textsuperscript{$\downarrow$} & 0.58\textsuperscript{$\downarrow$} & 0.19\textsuperscript{$\downarrow$} & 115 & 0.83 & 0.87 & 0.63\textsuperscript{$\downarrow$} & 0.61\textsuperscript{$\downarrow$} & 0.60\textsuperscript{$\downarrow$} & 0.50\textsuperscript{$\downarrow$} & 0.10\textsuperscript{$\downarrow$} \\
+    Low & 180 & 0.24 & 0.34 & 0.35\phantom{\textsuperscript{$\downarrow$}} & 0.28\phantom{\textsuperscript{$\downarrow$}} & 0.18\textsuperscript{$\downarrow$} & 0.32\phantom{\textsuperscript{$\downarrow$}} & -0.03\textsuperscript{$\downarrow$} & 200 & 0.40 & 0.57 & 0.56\phantom{\textsuperscript{$\downarrow$}} & 0.50\phantom{\textsuperscript{$\downarrow$}} & 0.55\phantom{\textsuperscript{$\downarrow$}} & 0.32\textsuperscript{$\downarrow$} & -0.16\textsuperscript{$\downarrow$} \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table*}

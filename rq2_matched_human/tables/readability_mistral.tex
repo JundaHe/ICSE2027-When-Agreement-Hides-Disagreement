@@ -1,0 +1,19 @@
+\begin{table}[t]
+  \centering
+    \caption{Stratified agreement for Mistral~Large (Zero-shot) on code readability. Columns and bold as in Table~\ref{tab:cs_gpt4_stratified}; pairwise values are point estimates.}
+  \label{tab:readability_mistral}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l rrrrrrrr}
+    \toprule
+     &  &  & \multicolumn{2}{c}{Raw} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Pairwise} \\
+    \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+    \textbf{Stratum} & \textbf{N} & $\alpha_{\text{H-L}}$ & $\alpha_{\text{H-H}}$ & $\Delta_\alpha^{\text{raw}}$ & $\alpha_{\text{ref}}$ & $\Delta_\alpha^{\text{match}}$ & $\alpha_{\text{J-H}}^{\text{pair}}$ & $\Delta^{\text{pair}}$ \\
+    \midrule
+    All & 124 & 0.28 & 0.23 & -0.05 & 0.40 & +0.12 & 0.11 & +0.07 \\
+    \textit{High} & 59 & 0.29 & 0.35 & +0.06 & 0.56 & \textbf{+0.27} & 0.17 & +0.15 \\
+    \textit{Partial} & 56 & 0.18 & 0.12 & -0.06 & 0.24 & +0.06 & 0.03 & +0.01 \\
+    \textit{Low} & 9 & 0.08 & -0.02 & -0.10 & -0.40 & -0.48 & -0.16 & +0.02 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

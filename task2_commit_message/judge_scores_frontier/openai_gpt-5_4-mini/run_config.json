@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-09-24T00:40:23",
+  "model": "gpt-5.4-mini",
+  "input_csv": "../data/CM-benchmark.csv",
+  "diffs_csv": "../datasets/commits.csv",
+  "n_rows": 800,
+  "replication": "Zeng et al. best setting — GPT-4 + Few-shot+CoT + unified evaluation",
+  "prompt": {
+    "dimension": "unified",
+    "prompt_strategy": "few-shot-cot",
+    "prompts_dir": "code/commit_message/replication_package/cmeval/llm_metrics/prompts",
+    "source": "loaded VERBATIM from the original replication package",
+    "output_keys": [
+      "What",
+      "Why"
+    ]
+  },
+  "reasoning": {
+    "is_reasoning_model": true,
+    "mode": "auto",
+    "effort": "provider-default",
+    "note": "Opus 4.8 → 'dynamic' (reasoning.enabled=true; its thinking is OFF by default). Gemini 3.1 Pro → 'provider-default' (no reasoning param = native dynamic). GPT-5.5 → effort=medium."
+  },
+  "sampling": {
+    "temperature": "unset (rejected by reasoning models)",
+    "top_p": "unset (rejected by reasoning models)",
+    "reasoning_effort": "provider-default",
+    "reasoning_request": "(no reasoning param sent — provider native default)",
+    "max_tokens": 16000
+  },
+  "num_runs": 3,
+  "concurrency": 16,
+  "api_style": "openai",
+  "base_url": "(OpenAI default)",
+  "git_commit": "95281d491edcfa48944f3882ca6e422df6fbf643",
+  "script": "code/commit_message/scripts/judge_commit_message.py",
+  "results": {
+    "ended_at": "2026-09-24T00:43:24",
+    "elapsed_sec": 180.8,
+    "n_rows": 800,
+    "n_valid_judgments": 800,
+    "total_cost_usd": null
+  }
+}

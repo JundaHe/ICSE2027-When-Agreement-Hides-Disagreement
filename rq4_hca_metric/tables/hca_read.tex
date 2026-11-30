@@ -1,0 +1,25 @@
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{HCA with bootstrap 95\% CIs on code readability.}
+  \label{tab:hca_read}
+  \begin{tabular}{lc@{\hspace{0.8em}}lc}
+    \toprule
+    \textbf{Judge} & \textbf{HCA [95\% CI]} & \textbf{Judge} & \textbf{HCA [95\% CI]} \\
+    \midrule
+    \rowcolor{gray!12}\textit{Human reference} & 1.000 & \textit{Random} & $\approx$0.00 \\
+    \rowcolor{gray!12}\textit{Discr.\ power} $S$ & 0.19 & & \\
+    \midrule
+    Claude 3 Sonnet & 1.01 [.87, 1.19] & Gemma 7B & 0.79 [.63, 1.01] \\
+    DeepSeek Chat & 0.88 [.70, 1.10] & Falcon3 7B & 0.78 [.62, .98] \\
+    GPT-4o & 0.83 [.68, .99] & DeepSeek 7B & 0.73 [.52, .99] \\
+    Mistral Large & 0.82 [.64, 1.05] & Qwen2.5 7B & 0.72 [.44, 1.03] \\
+    GPT-5.5 & 0.88 [.73, 1.07] & Phi & 0.66 [.47, .91] \\
+    Gemini 3.1 Pro & 0.88 [.70, 1.03] & Mistral 7B & 0.61 [.39, .89] \\
+    Claude Opus 4.8 & 0.85 [.69, 1.02] &  &  \\
+    \midrule
+    GPT-5.4-mini & 0.99 [.83, 1.20] & & \\
+    CodeVisionary & 1.13 [1.02, 1.28] & SE-Jury & 1.09 [.97, 1.25] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

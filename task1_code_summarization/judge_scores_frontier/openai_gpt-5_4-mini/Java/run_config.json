@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-09-24T00:42:10",
+  "model": "gpt-5.4-mini",
+  "language": "Java",
+  "input_csv": "../benchmarks/CS-benchmark-Java.csv",
+  "n_rows": 594,
+  "replication": "TSE zero-shot (rating+rationale), free-text output + cs_extract",
+  "prompt": {
+    "prompt_file": "prompt-judge-code-summarization-zeroshot-PAPER.tex",
+    "system_message": "You are an expert Java developer",
+    "instructions": "You will be provided with a Java function (\"Function\") and a textual summary of it (\"Comment\"). The goal of the Comment is to document the functionality implemented in the Function. Your role is to evaluate the Comment across three criteria, providing as output for each of them a rating (# Rating) and a rationale (# Rationale) as described in the following.\n\n# Evaluation Criteria\n* Content adequacy: the extent to which the comment summarizes all information that can be inferred from the source code.\n\n* Conciseness: the extent to which the comment contains unnecessary information.\n\n* Fluency & Understandability: the extent to which the comment is easy to read and understand.\n\nFor each criterion, provide a score on a scale from 1 to 5:\n\n1. Very poor\n2. Poor\n3. Fair\n4. Good\n5. Very good",
+    "trailing": "#"
+  },
+  "reasoning": {
+    "adaptive_thinking": false,
+    "note": "opus-4.8: adaptive ON (reasoning.enabled=true); gpt-5.5/gemini: provider default (no reasoning param)"
+  },
+  "sampling": {
+    "temperature": "unset (unsupported on reasoning models)",
+    "seed": 123,
+    "max_tokens": 16000
+  },
+  "concurrency": 16,
+  "base_url": "https://api.openai.com/v1",
+  "git_commit": "95281d491edcfa48944f3882ca6e422df6fbf643",
+  "script": "code/code_summarization/scripts/judge_cs_replication.py",
+  "results": {
+    "ended_at": "2026-09-24T00:43:14",
+    "elapsed_sec": 63.9,
+    "n_rows": 594,
+    "n_valid_judgments": 594,
+    "total_cost_usd": null
+  }
+}
